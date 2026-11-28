@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rolling Rob — Game Boy Advance</title>
+<style>
+  :root { --bg: #101410; --fg: #e8e8e8; --gold: #ffd700; --dim: #9a9a9a; --line: #2f352f; }
+  html, body { margin: 0; background: var(--bg); color: var(--fg);
+    font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 18px 16px 32px; box-sizing: border-box; }
+  h1 { margin: 0 0 2px; color: var(--gold); font-size: 26px; letter-spacing: .03em; }
+  .sub { color: var(--dim); margin: 0 0 14px; font-size: 14px; }
+  a { color: var(--gold); }
+  #box { width: 100%; aspect-ratio: 3 / 2; background: #000; border: 1px solid var(--line);
+    border-radius: 8px; overflow: hidden; }
+  #game { width: 100%; height: 100%; }
+  table { border-collapse: collapse; margin: 6px 0 0; font-size: 14px; }
+  td { padding: 3px 14px 3px 0; vertical-align: top; }
+  td:first-child { white-space: nowrap; color: var(--dim); }
+  kbd { border: 1px solid #555; border-radius: 3px; padding: 0 5px; font: 12px ui-monospace, monospace; color: var(--fg); }
+  h2 { font-size: 16px; color: var(--gold); margin: 20px 0 4px; }
+  p { margin: 6px 0; }
+  .small { color: var(--dim); font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>ROLLING ROB</h1>
+  <p class="sub">Game Boy Advance version, playing in an emulator in your browser.
+    <a href="https://advies-ruit.github.io/rolling-rob/">All versions</a> ·
+    <a href="https://github.com/advies-ruit/rolling-rob-gba/releases/latest">Download the ROM</a> ·
+    <a href="https://github.com/advies-ruit/rolling-rob-gba">Source</a></p>
+  <div id="box"><div id="game"></div></div>
+
+  <h2>Keys</h2>
+  <table>
+    <tr><td>Arrows</td><td>steer</td></tr>
+    <tr><td><kbd>Z</kbd> (A)</td><td>jump, twice in the air</td></tr>
+    <tr><td><kbd>X</kbd> (B)</td><td>hold to charge a power launch; a tap jumps</td></tr>
+    <tr><td><kbd>Enter</kbd> (Start)</td><td>pause; in the pause <kbd>Q</kbd>/<kbd>E</kbd> (L/R) picks a level, <kbd>V</kbd> restarts it, <kbd>Z</kbd> plays the next track</td></tr>
+    <tr><td><kbd>V</kbd> (Select)</td><td>restart the level; on the title: next track</td></tr>
+  </table>
+  <p class="small">A game controller works too. The emulator's menu (bottom bar) has full screen, save states and the key settings.</p>
+
+  <h2>Credits</h2>
+  <p class="small">Rolling Rob, the original game: <a href="https://vader.nl/rolling-rob.html">vader.nl</a>.
+    The emulator: <a href="https://emulatorjs.org">EmulatorJS</a> 4.2.3 (GPL-3.0, <a href="data/LICENSE-EmulatorJS.txt">licence</a>)
+    with the mGBA core (MPL-2.0).</p>
+</main>
+<script>
+  EJS_player = "#game";
+  EJS_core = "gba";
+  EJS_gameUrl = "RollingRob.gba";
+  EJS_gameName = "Rolling Rob";
+  EJS_pathtodata = "data/";
+  EJS_color = "#ffd700";
+  EJS_backgroundColor = "#000000";
+  EJS_startButtonName = "Play";
+  EJS_DEBUG_XX = true; /* the npm package has the sources, not emulator.min.js */
+</script>
+<script src="data/loader.js"></script>
+</body>
+</html>

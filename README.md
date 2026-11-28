@@ -16,6 +16,8 @@ repository (by default `../rolling-rob/art`).
 
 ![Title screen](docs/gba-titel.png)
 
+**Play it in the browser:** https://advies-ruit.github.io/rolling-rob-gba/ (EmulatorJS with the mGBA core).
+
 The ROM is on the [Releases](../../releases) page (`RollingRob.gba`). It runs
 in mGBA and other GBA emulators; it has not been tested on real hardware yet.
 A recording of the music: `docs/gba-geluid.mp3`.
@@ -61,6 +63,14 @@ Mesen 2 runs GBA games too, but only with the original BIOS file
 The header's logo area is empty: emulators boot the ROM as it is; real
 hardware needs it filled in (e.g. with `gbafix`, or a flash cart loader that
 fixes headers).
+
+## The play page
+
+`web/index.html` with [EmulatorJS](https://emulatorjs.org) 4.2.3 (GPL-3.0) and
+only the mGBA core, both from npm, and the ROM of the newest release
+(checked against its `SHA256SUMS`): `tools/play-site.sh`, run by
+`.github/workflows/pages.yml` for each release. EmulatorJS is not kept in
+this repository; the site has its licence in `data/`.
 
 ## Credits
 
